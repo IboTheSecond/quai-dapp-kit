@@ -1,0 +1,13 @@
+name = "my-quai-dapp"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-01-01"
+
+# Bind the same D1 and KV the indexer uses (read-only usage from Functions).
+[[d1_databases]]
+binding = "DB"
+database_name = "my-dapp"
+database_id = "REPLACE_WITH_YOUR_D1_ID"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "REPLACE_WITH_YOUR_KV_ID"

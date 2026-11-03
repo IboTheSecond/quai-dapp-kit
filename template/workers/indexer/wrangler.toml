@@ -1,0 +1,22 @@
+name = "my-dapp-indexer"
+main = "index.js"
+compatibility_date = "2026-01-01"
+
+[triggers]
+crons = ["*/2 * * * *"]
+
+[vars]
+RPC_URL = "https://rpc.quai.network/cyprus1"
+START_BLOCK = "0"
+# Checksummed contract address to index (placeholder, replace):
+CONTRACT_ADDRESS = "0x0000000000000000000000000000000000000001"
+
+# Create with: npx wrangler d1 create my-dapp   and   npx wrangler kv namespace create KV
+[[d1_databases]]
+binding = "DB"
+database_name = "my-dapp"
+database_id = "REPLACE_WITH_YOUR_D1_ID"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "REPLACE_WITH_YOUR_KV_ID"
