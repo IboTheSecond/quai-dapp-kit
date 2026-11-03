@@ -26,6 +26,14 @@
     });
   }
 
+  // EIP-55 checksum: keccak256 of the lowercase hex, uppercase each letter whose hash nibble is >= 8.
+  function checksum(addr) {
+    if (!/^0x[0-9a-fA-F]{40}$/.test(addr)) throw new Error('Wallet returned an invalid address');
+    var hex = addr.slice(2).toLowerCase(), h = window.keccak256Hex(hex), out = '0x';
+    for (var i = 0; i < 40; i++) out += parseInt(h[i], 16) >= 8 ? hex[i].toUpperCase() : hex[i];
+    return out;
+  }
+
   function formatQuai(hex) {
     var wei = BigInt(hex);
     var whole = wei / 1000000000000000000n;
@@ -41,9 +49,8 @@
       return w.request({ method: 'quai_chainId' }).then(function (cid) {
         var id = parseInt(cid, 16);
         $('chain').textContent = id + (id === 9 ? ' (Quai Mainnet)' : ' (switch to chain 9)');
-        // Note: the RPC rejects lowercase addresses. Pelagus returns checksummed ones; if not, the error is shown below.
-        // (The template uses quais.getAddress to guarantee a checksum; this page has no build step.)
-        return rpc('quai_getBalance', [accts[0], 'latest']).then(function (b) {
+        // The RPC rejects lowercase addresses, so checksum (EIP-55) whatever the wallet returns before any RPC call.
+        return rpc('quai_getBalance', [checksum(accts[0]), 'latest']).then(function (b) {
           $('bal').textContent = formatQuai(b);
           $('msg').textContent = 'Connected (read-only).';
         });

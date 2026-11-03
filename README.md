@@ -1,8 +1,12 @@
+<img src="assets/camel.svg" width="80">
+
 # quai-dapp-kit
 
 **The fastest way to ship a scalable dApp on Quai Network.**
 
-A Vite + vanilla JS starter with the plumbing we use every day at Hartii Labs: Pelagus wallet connect, a chain guard, Quai-safe transaction helpers, edge-cached API functions, and a cron indexer. No framework. MIT.
+A Vite + vanilla JS starter with the plumbing we use every day at Hartii Labs: Pelagus wallet connect, a chain guard, Quai-safe transaction helpers, edge-cached API functions, and a cron indexer. No framework. MIT. Quai-first: it is plain Vite, Cloudflare and EIP-1193 wallet code, and the helper module (`template/src/quai.js`) is the only Quai-specific part, so the rest carries to any EVM chain.
+
+Live demo: https://kit.hartii.org
 
 ## 60-second quickstart
 
@@ -67,3 +71,5 @@ site/       this project's landing page (static, no build)
 ## License
 
 MIT, Hartii Labs 2026. Built by [Hartii Labs](https://hartiilabs.com).
+
+Built by Hartii Labs. Want it built for you? https://hartiilabs.com/build
