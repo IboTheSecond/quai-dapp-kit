@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>quai-dapp-kit</title>
+  <meta name="description" content="The fastest way to ship a scalable dApp on Quai Network." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="wrap hero">
+    <p class="tag">quai-dapp-kit &middot; MIT</p>
+    <h1>Ship a Quai dApp in an afternoon</h1>
+    <p class="lead">The fastest way to ship a scalable dApp on Quai Network. Vite, vanilla JS, Pelagus, edge caching and a cron indexer, ready to go.</p>
+    <div class="cmd">
+      <code id="cmd">npx degit IboTheSecond/quai-dapp-kit/template my-dapp</code>
+      <button id="copy" type="button">Copy</button>
+    </div>
+    <p><a class="btn" href="https://github.com/IboTheSecond/quai-dapp-kit">View on GitHub</a></p>
+  </header>
+
+  <main class="wrap">
+    <h2>Six scalability rules</h2>
+    <div class="cards">
+      <article><h3>1. Static first</h3><p>Plain files on Cloudflare Pages. Nothing computed per request that can be built once.</p></article>
+      <article><h3>2. Cache the API</h3><p>Pages Functions use <code>caches.default</code> with s-maxage 30. Functions are not CDN-cached by default.</p></article>
+      <article><h3>3. No KV per request</h3><p>KV writes happen from the cron, once per run. Never from a user request.</p></article>
+      <article><h3>4. One indexer</h3><p>A single cron Worker reads logs in bounded windows with backoff and writes D1.</p></article>
+      <article><h3>5. Poll cached JSON</h3><p>Clients poll one cached endpoint. Ten thousand viewers cost one origin read.</p></article>
+      <article><h3>6. Strict CSP</h3><p>Ship headers that only allow the Quai RPC. Loosen on purpose, not by accident.</p></article>
+    </div>
+
+    <h2>Try it</h2>
+    <section class="try">
+      <button id="connect" type="button" class="btn">Connect Pelagus</button>
+      <dl>
+        <dt>Chain id</dt><dd id="chain">-</dd>
+        <dt>Balance</dt><dd id="bal">-</dd>
+      </dl>
+      <p id="msg" role="status">No wallet needed to browse. Connect to read your chain id and balance (read-only).</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Built by Hartii Labs, <a href="https://hartiilabs.com">hartiilabs.com</a></p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
