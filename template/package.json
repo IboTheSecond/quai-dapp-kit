@@ -13,6 +13,6 @@
     "quais": "1.0.0-alpha.58"
   },
   "devDependencies": {
-    "vite": "^7.0.0"
+    "vite": "^7.3.8"
   }
 }
